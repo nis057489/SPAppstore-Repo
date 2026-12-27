@@ -194,16 +194,29 @@
     {
       "id": "0x000000D6",
       "name": "Fuel",
-      "version": "0.1.2-beta",
-      "versionCode": 3,
+      "version": "0.1.3-beta",
+      "versionCode": 4,
       "summary": "Premium fuel around the car: the cheapest, the nearest, and whether the drive is worth it. Also chargers.",
       "author": "nis057489",
-      "url": "packages/0x000000D6-0.1.2-beta.zip",
-      "size": 2050589,
-      "sha256": "5521ee8ad79817212fb445cbf6251d339f9a20f155b16ab8f1dae4b9b7c1b68e",
+      "url": "packages/0x000000D6-0.1.3-beta.zip",
+      "size": 2046379,
+      "sha256": "c780a9a54d7d70442dbf664a64573990735db787f800b1a960f4d231b8f3c142",
       "ihu": [
         "3.0",
         "3.2"
+      ],
+      "versions": [
+        {
+          "version": "0.1.2-beta",
+          "versionCode": 3,
+          "url": "packages/0x000000D6-0.1.2-beta.zip",
+          "size": 2050589,
+          "sha256": "5521ee8ad79817212fb445cbf6251d339f9a20f155b16ab8f1dae4b9b7c1b68e",
+          "ihu": [
+            "3.0",
+            "3.2"
+          ]
+        }
       ]
     },
     {
