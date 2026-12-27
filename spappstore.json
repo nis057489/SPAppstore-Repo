@@ -234,8 +234,8 @@
       "summary": "A test, not a VPN: finds out whether WireGuard can work on this unit. Not yet tried in a car.",
       "author": "nis057489",
       "url": "packages/0x000000E0-0.0.1-test.zip",
-      "size": 210008,
-      "sha256": "1a705de650604b850d8ec901a6df084207cc9968ad485ed35fd16add04643aba",
+      "size": 210007,
+      "sha256": "c9c1cdb8c3ef5fab0dfc5710ffea04bd0c3b34c7a579d401f4ac3bfa4c107d64",
       "ihu": [
         "3.0",
         "3.2"
