@@ -227,6 +227,21 @@
       ]
     },
     {
+      "id": "0x000000E0",
+      "name": "VPN Test",
+      "version": "0.0.1-test",
+      "versionCode": 1,
+      "summary": "A test, not a VPN: finds out whether WireGuard can work on this unit. Not yet tried in a car.",
+      "author": "nis057489",
+      "url": "packages/0x000000E0-0.0.1-test.zip",
+      "size": 210008,
+      "sha256": "1a705de650604b850d8ec901a6df084207cc9968ad485ed35fd16add04643aba",
+      "ihu": [
+        "3.0",
+        "3.2"
+      ]
+    },
+    {
       "id": "0x000000D3",
       "name": "Weather",
       "version": "0.1.4",
