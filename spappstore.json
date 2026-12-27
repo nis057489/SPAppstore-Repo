@@ -227,6 +227,21 @@
       ]
     },
     {
+      "id": "0x000000E0",
+      "name": "VPN",
+      "version": "0.1.0-beta",
+      "versionCode": 2,
+      "summary": "WireGuard for homebrew apps: reaches your own network, such as Home Assistant at home. Set up on the car's screen.",
+      "author": "nis057489",
+      "url": "packages/0x000000E0-0.1.0-beta.zip",
+      "size": 259139,
+      "sha256": "26f15019643505446d72cbb46c20af488cf7ed6af78fc407ae7080b386854b2f",
+      "ihu": [
+        "3.0",
+        "3.2"
+      ]
+    },
+    {
       "id": "0x000000D3",
       "name": "Weather",
       "version": "0.1.4",
