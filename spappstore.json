@@ -234,8 +234,8 @@
       "summary": "Beta. Your own Home Assistant in the car: garage, lights, locks, scenes. Can open the garage when you get home. Not yet tried in a car.",
       "author": "nis057489",
       "url": "packages/0x000000DF-0.1.0-beta.zip",
-      "size": 403077,
-      "sha256": "a0f260ecf6b95711340fcf8370d3178198074343a224b1dce2cd81ae29a7b9db",
+      "size": 403074,
+      "sha256": "59fdeeaa2277747abc3f06f6f0ef27c2c4ab55c83405119ef5ee07ea6a287c40",
       "ihu": [
         "3.0",
         "3.2"
