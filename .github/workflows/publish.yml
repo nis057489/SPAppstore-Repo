@@ -1,0 +1,86 @@
+# After every push to main: builds what changed and publishes what has a higher version than the one that is out. The packages go to a
+# release each, the index to the branch `feed`, which is what cars read. Nothing is published until the repository's variable RELEASES is "on".
+name: Main
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:                # builds all of them, and publishes what is not out yet
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CORE_REPO: ${{ vars.CORE_REPO || format('{0}/sensus-core', github.repository_owner) }}
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: ci
+    # also if an app did not build: the others do not wait for it. All that counts is looked at again below
+    if: ${{ !cancelled() && vars.RELEASES == 'on' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: app-*
+          path: artifacts
+      - name: What was built, once more
+        run: |
+          mkdir -p dist
+          for d in artifacts/app-*; do if [ -d "$d" ]; then mv "$d" "dist/${d#artifacts/app-}"; fi; done
+          python tools/feed.py check
+          python tools/feed.py conflicts
+          python tools/feed.py publish publish
+          echo "zips=$(find publish -name '*.zip' | wc -l)" >> "$GITHUB_OUTPUT"
+        id: files
+      - name: Note where they were built
+        if: steps.files.outputs.zips != '0'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: publish/*/*.zip
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # the packages first. One that is there already is from a run that broke off before the index was out: it is done again
+          for notes in publish/*.md; do
+            [ -e "$notes" ] || continue
+            tag=$(basename "$notes" .md)
+            if gh release view "$tag" > /dev/null 2>&1; then
+              gh release upload "$tag" "publish/$tag"/*.zip --clobber
+              gh release edit "$tag" --draft=false
+            else
+              gh release create "$tag" "publish/$tag"/*.zip --target "$GITHUB_SHA" --title "$tag" --notes-file "$notes" --latest=false
+            fi
+          done
+          # then the index, on a branch that holds nothing else
+          url="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          git init -q index && cd index
+          if git fetch -q --depth 1 "$url" feed 2> /dev/null; then git checkout -q -b feed FETCH_HEAD; else git checkout -q -b feed; fi
+          cp ../publish/feed/spappstore.json .
+          git add spappstore.json
+          if git diff --cached --quiet; then echo "the index is as it was"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Index of $GITHUB_SHA"
+          git push -q "$url" feed

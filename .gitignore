@@ -1,0 +1,6 @@
+/.core/
+/.venv/
+/build/
+/dist/
+/publish/
+__pycache__/

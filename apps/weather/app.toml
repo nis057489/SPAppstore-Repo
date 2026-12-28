@@ -1,0 +1,16 @@
+id = "0x000000D3"
+name = "Weather"
+summary = "Forecast for where you are, for half and full screen."
+author = "aaayd"
+maintainers = ["aaayd"]
+license = "PolyForm-Noncommercial-1.0.0"
+ihu = ["3.0", "3.1", "3.2"]
+tried = "see the app's own README"
+
+[source]
+git = "https://github.com/aaayd/SensusWeather.git"
+commit = "bff0ffc99ca42223c0df00b039d60ba8ba2a467e"
+
+[build]
+run = "python build.py package"
+package = "build/pkg"

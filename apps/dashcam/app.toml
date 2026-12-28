@@ -1,0 +1,16 @@
+id = "0x000000E1"
+name = "Dashcam"
+summary = "The live picture and the recordings of a Wi-Fi dashcam."
+author = "nis057489"
+maintainers = ["nis057489"]
+license = "GPL-2.0-only"
+ihu = ["3.2"]
+tried = "on a computer with a Philips 106S; not in a car yet"
+
+[source]
+git = "https://github.com/nis057489/sensusdashcam.git"
+commit = "7f26b99e76b91937bf11c4489d5c8f9ebf04176d"
+
+[build]
+run = "python build.py"
+package = "build/pkg"

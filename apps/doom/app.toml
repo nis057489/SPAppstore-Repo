@@ -1,0 +1,16 @@
+id = "0x000000D0"
+name = "Doom"
+summary = "Need we say more"
+author = "id Software / doomgeneric, aaayd"
+maintainers = ["aaayd"]
+license = "GPL-2.0-only"
+ihu = ["3.0", "3.1", "3.2"]
+tried = "see the app's own README"
+
+[source]
+git = "https://github.com/aaayd/SensusDoom.git"
+commit = "ee0db39f944b3362e592b871e144183f724f502c"
+
+[build]
+run = "python build.py package"
+package = "build/pkg"

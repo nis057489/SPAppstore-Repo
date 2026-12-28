@@ -1,0 +1,16 @@
+id = "0x000000DF"
+name = "Smart Home"
+summary = "Your Home Assistant on the car's screen. Away from home it reaches the house through the VPN app."
+author = "nis057489"
+maintainers = ["nis057489"]
+license = "PolyForm-Noncommercial-1.0.0"
+ihu = ["3.0", "3.1", "3.2"]
+tried = "not in a car yet"
+
+[source]
+git = "https://github.com/nis057489/sensushome.git"
+commit = "d710e9368a4274944ccb4a5f9406d6768688c645"
+
+[build]
+run = "python build.py package"
+package = "build/pkg"

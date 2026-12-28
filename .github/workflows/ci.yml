@@ -1,0 +1,107 @@
+# Builds the recipes that a pull request touches. A build runs code that nobody here has reviewed, so it gets a runner of its own, no
+# secrets and no right to write anything. What comes out is only looked at afterwards, never run.
+name: CI
+
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 4 * * 3"           # all of them once a week: an app's repository can go away
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CORE_REPO: ${{ vars.CORE_REPO || format('{0}/sensus-core', github.repository_owner) }}
+
+jobs:
+  recipes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      apps: ${{ steps.changed.outputs.apps }}
+      any: ${{ steps.changed.outputs.any }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - run: python -m unittest discover -s tools/tests
+      - run: python tools/feed.py check
+      - id: changed
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.merge_group.base_sha || github.event.before }}
+        run: |
+          # a pull request is checked out merged into its target, which is the first parent
+          if [ "$EVENT" = pull_request ]; then BEFORE=$(git rev-parse HEAD^1); fi
+          python tools/feed.py changed --base "$BEFORE"
+
+  build:
+    needs: recipes
+    if: needs.recipes.outputs.any == 'true'
+    name: build ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.recipes.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Build
+        env:
+          APP: ${{ matrix.app }}
+        run: python tools/feed.py build "$APP"
+      # to try it in a car: at the bottom of the run's page
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-${{ matrix.app }}
+          path: dist/${{ matrix.app }}/
+          if-no-files-found: error
+          retention-days: 14
+
+  conflicts:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: app-*
+          path: artifacts
+      - run: mkdir dist && for d in artifacts/app-*; do mv "$d" "dist/${d#artifacts/app-}"; done
+      - name: They do not get in the way of any app that is out, and their icons fit
+        run: python tools/feed.py conflicts
+
+  # the one check that main requires
+  ok:
+    if: always()
+    needs: [recipes, build, conflicts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+          ANY: ${{ needs.recipes.outputs.any }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do case "$r" in success) ;; skipped) [ "$ANY" = false ] || exit 1 ;; *) exit 1 ;; esac; done

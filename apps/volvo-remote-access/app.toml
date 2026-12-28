@@ -1,0 +1,17 @@
+id = "0x000000E2"
+name = "Volvo Remote Access"
+summary = "The car reports to a server of your own: doors, windows, range and more, on your phone."
+author = "nis057489"
+maintainers = ["nis057489"]
+license = "PolyForm-Noncommercial-1.0.0"
+ihu = ["3.2"]
+tried = "0.1.0-beta in a car with an IHU 3.2: pairing and reports"
+
+[source]
+git = "https://github.com/nis057489/volvo-remote-access.git"
+commit = "7f8668006bf2f17fcad85c8d77caeee556ea17bf"
+
+[build]
+folder = "car"
+run = "python build.py package"
+package = "build/pkg"

@@ -1,0 +1,16 @@
+id = "0x000000E0"
+name = "VPN"
+summary = "WireGuard for homebrew apps: lets those that offer it reach your own network. Not for CarPlay, Android Auto or the car's own apps."
+author = "nis057489"
+maintainers = ["nis057489"]
+license = "PolyForm-Noncommercial-1.0.0"
+ihu = ["3.0", "3.1", "3.2"]
+tried = "0.1.1 in a car with an IHU 3.2"
+
+[source]
+git = "https://github.com/nis057489/sensusvpn.git"
+commit = "4f26a0026ee23c9accdb4494c7ee209296c1ae7c"
+
+[build]
+run = "python build.py package"
+package = "build/pkg"
