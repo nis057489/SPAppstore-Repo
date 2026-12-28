@@ -71,17 +71,28 @@
     {
       "id": "0x000000DB",
       "name": "CarPlay Full",
-      "version": "0.6.2-beta",
-      "versionCode": 22,
-      "summary": "TEST VERSION, not run in a car yet. Uninstall Lysview first. CarPlay in full view and in the tile. As an experiment, the iPhone's map on the driver display: the first start asks about it.",
+      "version": "0.6.3-beta",
+      "versionCode": 23,
+      "summary": "TEST VERSION, not run in a car with an IHU 3.0 yet. Uninstall Lysview first. CarPlay in full view; with a 3.2 also in the tile, and as an experiment the iPhone's map on the driver display.",
       "author": "nis057489",
-      "url": "packages/0x000000DB-0.6.2-beta.zip",
-      "size": 448057,
-      "sha256": "d61c5cb5baf36b1124bc8a06a2f57c794fee10b38c6e642fc2d476b4c3a79478",
+      "url": "packages/0x000000DB-0.6.3-beta.zip",
+      "size": 448396,
+      "sha256": "63884b436ad4d4477ca684a878d3c72c568214ae634d445a4211e4b79cb7116b",
       "ihu": [
+        "3.0",
         "3.2"
       ],
       "versions": [
+        {
+          "version": "0.6.2-beta",
+          "versionCode": 22,
+          "url": "packages/0x000000DB-0.6.2-beta.zip",
+          "size": 448057,
+          "sha256": "d61c5cb5baf36b1124bc8a06a2f57c794fee10b38c6e642fc2d476b4c3a79478",
+          "ihu": [
+            "3.2"
+          ]
+        },
         {
           "version": "0.6.1-beta",
           "versionCode": 21,
