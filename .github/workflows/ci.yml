@@ -3,6 +3,8 @@
 name: CI
 
 on:
+  push:
+    branches: [community-main]     # the trial before the organisation exists: tests only, never a release. Take it out then
   pull_request:
   merge_group:
   workflow_dispatch:
@@ -22,7 +24,9 @@ defaults:
     shell: bash
 
 env:
-  CORE_REPO: ${{ vars.CORE_REPO || format('{0}/sensus-core', github.repository_owner) }}
+  # community-main: the trial before the organisation exists, against the core's branch of the same name. Take that part out then
+  CORE_REPO: ${{ vars.CORE_REPO || (github.ref_name == 'community-main' && 'nis057489/Sensus-CarPlay-Core') || format('{0}/sensus-core', github.repository_owner) }}
+  CORE_REF: ${{ github.ref_name == 'community-main' && 'community-main' || '' }}
 
 jobs:
   recipes:
