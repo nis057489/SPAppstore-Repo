@@ -183,6 +183,20 @@
       ]
     },
     {
+      "id": "0x000000E4",
+      "name": "Feature Scan",
+      "version": "0.1.0-beta",
+      "versionCode": 1,
+      "summary": "Lists the equipment the head unit thinks the car has, such as heated seats, and shows what is probably off. It only reads and cannot turn anything on. A test version, not tried in a car yet.",
+      "author": "nis057489",
+      "url": "packages/0x000000E4-0.1.0-beta.zip",
+      "size": 35064,
+      "sha256": "fc87b7fccacf3f9c157a710850649863470f7c140a56dccf35fa82f7457a6789",
+      "ihu": [
+        "3.2"
+      ]
+    },
+    {
       "id": "0x000000D6",
       "name": "Fuel",
       "version": "0.1.4-beta",
