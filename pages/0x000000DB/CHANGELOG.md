@@ -2,15 +2,15 @@
 
 ## 0.8.12
 
-A test version, not in a car yet.
+A test version. It has run in a car, and Chinese shows properly there.
 
-- **In Korean too**, by norux. It follows the language chosen in Homebrew
+- **In Korean too**, by norux. Not seen in a car yet: if you get boxes in place of letters, please tell us. Homebrew has no Korean to choose yet, so set it to **Automatic** and the car to Korean
 
 ## 0.8.11
 
-A test version, not in a car yet.
+A test version.
 
-- The map on the driver display should stay after the reversing camera, a call or a message of the car's
+- The map on the driver display should stay after the reversing camera, a call or a message of the car's. Not confirmed in a car yet
 
 ## 0.8.10
 
