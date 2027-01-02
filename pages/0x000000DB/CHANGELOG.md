@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.13
+
+A test version, not in a car yet. Try it while parked first. If an adapter does worse than before, go back to 0.8.12 and tell us.
+
+- **Report an adapter**, a new page in the settings: a code opens a form, and on an IHU 3.2 with the map on, the page also shows what the adapter says of itself. With that we can adjust to single adapters
+- **An adapter that shows a page of its own first, on an IHU 3.0**, such as the Ottocast U2-Air Pro: the app should no longer be closed by it. By BlazingUFO
+- How adapters are dealt with is in one place now. On an IHU 3.2 nothing should be different
+- **In Spanish too**, by Felipe Moreno
+
 ## 0.8.12
 
 A test version. It has run in a car, and Chinese shows properly there.

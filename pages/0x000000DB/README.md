@@ -30,6 +30,8 @@ Unplug the iPhone and open the app. In the tile, tap **Map and two fingers**. Ch
 | **What the map shows** | The map, the next turn or both, where the turn stands, the border around it, the time of arrival, and the zoom. Made for Apple Maps. Google Maps may ignore all but the zoom, and Waze has no zoom |
 | **Two fingers on CarPlay** | Pinch to zoom, in apps that can do it. Apple Maps needs iOS 26 for it. Off as it comes |
 
+**A wireless adapter that does not work well:** open **Report an adapter** there and take a photo of the page. Its code opens a form for it.
+
 The app is available in several languages and follows the one chosen in Homebrew.
 
 ## The map on the driver display
